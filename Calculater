@@ -1,0 +1,119 @@
+import tkinter as tk
+import math
+import random
+
+root = tk.Tk()
+root.title("Calculator")
+root.geometry("320x450")
+root.configure(bg="black")
+
+
+entry = tk.Entry(root, font=("Arial", 20), bg="black", fg="white",
+                 borderwidth=0, justify="right")
+entry.grid(row=0, column=0, columnspan=4, pady=20, padx=10, sticky="we")
+
+
+
+def click(value):
+    entry.insert(tk.END, str(value))
+
+def clear():
+    entry.delete(0, tk.END)
+
+def delete():
+    current = entry.get()
+    entry.delete(0, tk.END)
+    entry.insert(0, current[:-1])
+
+def calculate():
+    try:
+        result = eval(entry.get())
+        entry.delete(0, tk.END)
+        entry.insert(0, result)
+    except:
+        entry.delete(0, tk.END)
+        entry.insert(0, "Error")
+
+def plus_minus():
+    try:
+        value = float(entry.get())
+        entry.delete(0, tk.END)
+        entry.insert(0, -value)
+    except:
+        pass
+
+def percent():
+    try:
+        value = float(entry.get())
+        entry.delete(0, tk.END)
+        entry.insert(0, value / 100)
+    except:
+        pass
+
+
+def sin():
+    entry.insert(tk.END, str(math.sin(float(entry.get()))))
+
+def cos():
+    entry.insert(tk.END, str(math.cos(float(entry.get()))))
+
+def tan():
+    entry.insert(tk.END, str(math.tan(float(entry.get()))))
+
+def sinh():
+    entry.insert(tk.END, str(math.sinh(float(entry.get()))))
+
+def cosh():
+    entry.insert(tk.END, str(math.cosh(float(entry.get()))))
+
+def tanh():
+    entry.insert(tk.END, str(math.tanh(float(entry.get()))))
+
+def pi():
+    entry.insert(tk.END, str(math.pi))
+
+def rand():
+    entry.insert(tk.END, str(random.random()))
+
+
+
+button_dark = {"bg": "#2b2b2b", "fg": "white", "width": 5, "height": 2}
+button_orange = {"bg": "#ff9500", "fg": "white", "width": 5, "height": 2}
+
+
+tk.Button(root, text="Rand", command=rand, **button_dark).grid(row=1, column=0)
+tk.Button(root, text="sinh", command=sinh, **button_dark).grid(row=1, column=1)
+tk.Button(root, text="cosh", command=cosh, **button_dark).grid(row=1, column=2)
+tk.Button(root, text="tanh", command=tanh, **button_dark).grid(row=1, column=3)
+
+tk.Button(root, text="π", command=pi, **button_dark).grid(row=2, column=0)
+tk.Button(root, text="sin", command=sin, **button_dark).grid(row=2, column=1)
+tk.Button(root, text="cos", command=cos, **button_dark).grid(row=2, column=2)
+tk.Button(root, text="tan", command=tan, **button_dark).grid(row=2, column=3)
+
+
+
+buttons = [
+    ("⌫", delete), ("C", clear), ("%", percent), ("/", lambda: click("/")),
+    ("7", lambda: click(7)), ("8", lambda: click(8)), ("9", lambda: click(9)), ("*", lambda: click("*")),
+    ("4", lambda: click(4)), ("5", lambda: click(5)), ("6", lambda: click(6)), ("-", lambda: click("-")),
+    ("1", lambda: click(1)), ("2", lambda: click(2)), ("3", lambda: click(3)), ("+", lambda: click("+")),
+    ("+/-", plus_minus), ("0", lambda: click(0)), (".", lambda: click(".")), ("=", calculate),
+]
+
+row = 3
+col = 0
+
+for (text, func) in buttons:
+    style = button_orange if text in ["+", "-", "*", "/", "="] else button_dark
+
+    tk.Button(root, text=text, command=func, **style)\
+        .grid(row=row, column=col, padx=5, pady=5)
+
+    col += 1
+    if col > 3:
+        col = 0
+        row += 1
+
+
+root.mainloop()
