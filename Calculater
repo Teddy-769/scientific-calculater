@@ -81,15 +81,22 @@ button_dark = {"bg": "#2b2b2b", "fg": "white", "width": 5, "height": 2}
 button_orange = {"bg": "#ff9500", "fg": "white", "width": 5, "height": 2}
 
 
-tk.Button(root, text="Rand", command=rand, **button_dark).grid(row=1, column=0)
-tk.Button(root, text="sinh", command=sinh, **button_dark).grid(row=1, column=1)
-tk.Button(root, text="cosh", command=cosh, **button_dark).grid(row=1, column=2)
-tk.Button(root, text="tanh", command=tanh, **button_dark).grid(row=1, column=3)
+buttons = [
+    ("Rand", rand), ("sinh", sinh), ("cosh", cosh), ("tanh", tanh),
+    ("π", pi), ("sin", sin), ("cos", cos), ("tan", tan)
+]
 
-tk.Button(root, text="π", command=pi, **button_dark).grid(row=2, column=0)
-tk.Button(root, text="sin", command=sin, **button_dark).grid(row=2, column=1)
-tk.Button(root, text="cos", command=cos, **button_dark).grid(row=2, column=2)
-tk.Button(root, text="tan", command=tan, **button_dark).grid(row=2, column=3)
+row = 1
+col = 0
+
+for text, func in buttons:
+    tk.Button(root, text=text, command=func, **button_dark)\
+        .grid(row=row, column=col)
+
+    col += 1
+    if col > 3:   
+        col = 0
+        row += 1
 
 
 
